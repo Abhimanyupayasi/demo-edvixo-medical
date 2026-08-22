@@ -1,68 +1,68 @@
-'use client'
+"use client";
 
-import { useEffect, useState } from 'react'
-import { Menu, Phone, X } from 'lucide-react'
-import Link from 'next/link'
+import { useEffect, useState } from "react";
+import { Menu, Phone, X } from "lucide-react";
+import Link from "next/link";
 
 const navItems = [
   {
-    name: 'Home',
-    href: '/',
+    name: "Home",
+    href: "/",
   },
   {
-    name: 'About Us',
-    href: '/about',
+    name: "About Us",
+    href: "/about",
   },
   {
-    name: 'Departments',
-    href: '/departments',
+    name: "Departments",
+    href: "/departments",
   },
   {
-    name: 'Doctors',
-    href: '/doctors',
+    name: "Doctors",
+    href: "/doctors",
   },
   {
-    name: 'Services',
-    href: '/services',
+    name: "Services",
+    href: "/services",
   },
   {
-    name: 'Facilities',
-    href: '/facilities',
+    name: "Facilities",
+    href: "/facilities",
   },
   {
-    name: 'Blog',
-    href: '/blog',
+    name: "Blog",
+    href: "/blogs",
   },
   {
-    name: 'Contact',
-    href: '/contact',
+    name: "Contact",
+    href: "/contact",
   },
-]
+];
 
 export default function Header() {
-  const [menu, setMenu] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+  const [menu, setMenu] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 20)
-    }
+      setScrolled(window.scrollY > 20);
+    };
 
-    window.addEventListener('scroll', onScroll)
+    window.addEventListener("scroll", onScroll);
 
     return () => {
-      window.removeEventListener('scroll', onScroll)
-    }
-  }, [])
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
 
   const closeMenu = () => {
-    setMenu(false)
-  }
+    setMenu(false);
+  };
 
   return (
     <header
       className={`header ${
-        scrolled ? 'header-scrolled' : ''
+        scrolled ? "header-scrolled" : ""
       }`}
     >
       <Link href="/" className="logo">
@@ -73,7 +73,7 @@ export default function Header() {
         </span>
       </Link>
 
-      <nav className={menu ? 'nav nav-open' : 'nav'}>
+      <nav className={menu ? "nav nav-open" : "nav"}>
         {navItems.map((item) => (
           <Link
             key={item.name}
@@ -109,5 +109,5 @@ export default function Header() {
         {menu ? <X /> : <Menu />}
       </button>
     </header>
-  )
+  );
 }
