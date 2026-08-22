@@ -20,32 +20,29 @@ export default function Blog() {
       </div>
 
       <div className="blog-grid">
-        {blogPosts.map((title, index) => (
+        {blogPosts.map((post, index) => (
           <article
             className="blog-card"
-            key={title}
+            key={post.slug}
           >
             <div
               className={`blog-image blog-${index}`}
             >
               <img
-                src="/health-blog.png"
-                alt=""
+                src={post.image}
+                alt={post.title}
               />
             </div>
 
             <p className="kicker">
-              HEALTH GUIDE / 06.08.26
+              {post.category} / {post.date}
             </p>
 
-            <h3>{title}</h3>
+            <h3>{post.title}</h3>
 
-            <p>
-              Simple, practical guidance to help you make
-              informed choices for your health.
-            </p>
+            <p>{post.excerpt}</p>
 
-            <Link href="/blog">
+            <Link href={`/blogs/${post.slug}`}>
               Read Article
               <ArrowRight />
             </Link>

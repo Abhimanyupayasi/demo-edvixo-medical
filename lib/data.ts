@@ -85,11 +85,13 @@ export const facilities = [
 
 export const testimonials = [
   {
-    text: 'The doctors and staff were extremely professional and caring. The entire experience was comfortable and well organized.',
+    text:
+      'The doctors and staff were extremely professional and caring. The entire experience was comfortable and well organized.',
     author: 'Priya Sharma',
   },
   {
-    text: 'Excellent facilities and very supportive medical staff. I highly recommend this hospital.',
+    text:
+      'Excellent facilities and very supportive medical staff. I highly recommend this hospital.',
     author: 'Rahul Mehta',
   },
 ]
@@ -123,7 +125,69 @@ export const whyChooseUs = [
 ]
 
 export const blogPosts = [
-  '5 Ways to Maintain a Healthy Heart',
-  'When Should You See a Doctor?',
-  'Importance of Regular Health Checkups',
+  {
+    title: '5 Ways to Maintain a Healthy Heart',
+    slug: 'healthy-heart',
+    category: 'HEALTH GUIDE',
+    date: '06.08.26',
+    excerpt:
+      'Simple, practical guidance to help you make informed choices for your heart health.',
+    image: '/health-blog.png',
+    readTime: '5 min read',
+    content: `
+      Maintaining a healthy heart starts with simple everyday habits.
+
+      A balanced diet, regular physical activity, good sleep and stress management can help support cardiovascular health.
+
+      Include more fruits, vegetables, whole grains and healthy sources of protein in your meals. Try to stay physically active and avoid smoking.
+
+      Regular health checkups are also important because they can help identify potential risk factors early.
+
+      Remember, small healthy choices made consistently can make a meaningful difference to your overall heart health.
+    `,
+  },
+
+  {
+    title: 'When Should You See a Doctor?',
+    slug: 'when-see-doctor',
+    category: 'HEALTH GUIDE',
+    date: '06.08.26',
+    excerpt:
+      'Learn about common warning signs and situations where professional medical advice may be important.',
+    image: '/health-blog.png',
+    readTime: '4 min read',
+    content: `
+      Knowing when to seek medical advice can help you take better care of your health.
+
+      Persistent pain, unexplained weight changes, breathing difficulties, unusual fatigue or symptoms that continue to get worse should not be ignored.
+
+      For sudden or severe symptoms, seek urgent medical attention.
+
+      Regular consultations can also be useful even when you feel healthy, especially for preventive care and routine screening.
+
+      If you are unsure about a symptom, speaking with a qualified healthcare professional is the safest approach.
+    `,
+  },
+
+  {
+    title: 'Importance of Regular Health Checkups',
+    slug: 'regular-health-checkups',
+    category: 'HEALTH GUIDE',
+    date: '06.08.26',
+    excerpt:
+      'Discover why regular health checkups can help identify potential health concerns early.',
+    image: '/health-blog.png',
+    readTime: '5 min read',
+    content: `
+      Regular health checkups are an important part of preventive healthcare.
+
+      Routine examinations can help identify potential health concerns before they become more serious.
+
+      Depending on your age, health history and individual risk factors, your doctor may recommend different screenings and tests.
+
+      Checkups are also a good opportunity to discuss nutrition, exercise, sleep, stress and other aspects of your lifestyle.
+
+      Staying consistent with preventive care can help you make informed decisions about your long-term health.
+    `,
+  },
 ]
