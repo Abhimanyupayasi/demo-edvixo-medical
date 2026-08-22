@@ -2109,3 +2109,134 @@ footer {
         font-size: 20px;
     }
 }
+/* =========================================
+   APPOINTMENT PAGE - EMERGENCY CARD FIX
+========================================= */
+
+/* Desktop */
+@media (min-width: 801px) {
+
+    /* Keep hero content above background */
+    .appointment-hero {
+        position: relative;
+        min-height: 520px;
+        padding-bottom: 100px;
+        overflow: visible;
+    }
+
+    /* Hero buttons */
+    .hero-actions {
+        position: relative;
+        z-index: 5;
+    }
+
+    /* Emergency card */
+    .hero-floating {
+        position: absolute;
+
+        left: auto;
+        right: 7vw;
+
+        bottom: 35px;
+
+        width: 380px;
+        max-width: 380px;
+
+        z-index: 6;
+    }
+
+    /* Appointment form stays below hero */
+    .appointment-section {
+        position: relative;
+        z-index: 10;
+
+        margin-top: 0;
+    }
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 800px) {
+
+    .appointment-hero {
+        position: relative;
+        min-height: auto;
+        padding-bottom: 40px;
+        overflow: visible;
+    }
+
+    .hero-actions {
+        position: relative;
+        z-index: 5;
+    }
+
+    .hero-floating {
+        position: relative;
+
+        left: auto;
+        right: auto;
+        bottom: auto;
+
+        width: calc(100% - 14vw);
+        max-width: none;
+
+        margin: 30px 7vw 0;
+
+        z-index: 6;
+    }
+
+    .appointment-section {
+        position: relative;
+        z-index: 10;
+
+        margin-top: 20px;
+    }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 520px) {
+
+    .appointment-hero {
+        padding: 105px 7vw 35px;
+        min-height: auto;
+    }
+
+    .hero-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        width: 100%;
+    }
+
+    .hero-actions .button {
+        width: 100%;
+    }
+
+    .hero-floating {
+        position: relative;
+
+        left: auto;
+        right: auto;
+        bottom: auto;
+
+        width: 100%;
+        max-width: none;
+
+        margin: 25px 0 0;
+
+        z-index: 6;
+    }
+
+    .appointment-section {
+        margin-top: 0;
+        padding: 45px 5vw;
+    }
+}
