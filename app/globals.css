@@ -2240,3 +2240,353 @@ footer {
         padding: 45px 5vw;
     }
 }
+/* =========================================================
+   DOCTORS SECTION
+   RESPONSIVE - DESKTOP + TABLET + MOBILE
+========================================================= */
+
+.doctor-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+
+/* =========================================================
+   DOCTOR CARD
+========================================================= */
+
+.doctor-card {
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    background: #f3f8f9;
+
+    border: 1px solid rgba(23, 50, 60, 0.06);
+    border-radius: 20px;
+
+    box-shadow: 0 8px 24px rgba(23, 50, 60, 0.07);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.doctor-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 15px 32px rgba(23, 50, 60, 0.12);
+}
+
+
+/* =========================================================
+   DOCTOR IMAGE
+========================================================= */
+
+.doctor-image {
+    position: relative;
+
+    width: 100%;
+    height: 220px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+.doctor-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+/* Initials */
+
+.doctor-image span {
+    display: block;
+
+    font-size: 3.8rem;
+    font-weight: 500;
+
+    line-height: 1;
+}
+
+
+/* =========================================================
+   DOCTOR DETAILS
+========================================================= */
+
+.doctor-info {
+    position: relative;
+
+    min-height: 170px;
+
+    padding: 18px;
+}
+
+.doctor-info h3 {
+    margin: 0 0 6px;
+
+    max-width: calc(100% - 45px);
+
+    color: var(--foreground);
+
+    font-size: 1.18rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.doctor-info p {
+    margin: 4px 0;
+
+    color: #718087;
+
+    font-size: 0.86rem;
+    line-height: 1.45;
+}
+
+
+/* =========================================================
+   RATING
+========================================================= */
+
+.doctor-rating {
+    position: absolute;
+
+    top: 19px;
+    right: 18px;
+
+    color: #e9a21b;
+
+    font-size: 0.84rem;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   VIEW PROFILE
+========================================================= */
+
+.doctor-info a {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    margin-top: 23px;
+
+    color: var(--primary);
+
+    font-size: 0.86rem;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: gap 0.2s ease;
+}
+
+.doctor-info a:hover {
+    gap: 11px;
+}
+
+.doctor-info a svg {
+    width: 17px;
+    height: 17px;
+}
+
+
+/* =========================================================
+   LARGE DESKTOP
+========================================================= */
+
+@media (min-width: 1400px) {
+
+    .doctor-grid {
+        gap: 24px;
+    }
+
+    .doctor-image {
+        height: 240px;
+    }
+
+    .doctor-info {
+        min-height: 175px;
+
+        padding: 20px;
+    }
+
+    .doctor-info h3 {
+        font-size: 1.25rem;
+    }
+}
+
+
+/* =========================================================
+   TABLET / SMALL DESKTOP
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .doctor-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .doctor-image {
+        height: 230px;
+    }
+
+    .doctor-info {
+        min-height: 165px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .doctor-grid {
+        display: grid;
+
+        grid-template-columns: 1fr;
+
+        gap: 16px;
+
+        width: 100%;
+    }
+
+    .doctor-card {
+        width: 100%;
+
+        border-radius: 18px;
+    }
+
+    /* Image */
+
+    .doctor-image {
+        width: 100%;
+        height: 200px;
+    }
+
+    .doctor-image span {
+        font-size: 3.2rem;
+    }
+
+    /* Details */
+
+    .doctor-info {
+        min-height: 145px;
+
+        padding: 16px;
+    }
+
+    .doctor-info h3 {
+        max-width: calc(100% - 45px);
+
+        margin-bottom: 5px;
+
+        font-size: 1.1rem;
+        line-height: 1.3;
+    }
+
+    .doctor-info p {
+        margin: 4px 0;
+
+        font-size: 0.84rem;
+        line-height: 1.4;
+    }
+
+    /* Rating */
+
+    .doctor-rating {
+        top: 17px;
+        right: 16px;
+
+        font-size: 0.8rem;
+    }
+
+    /* Profile */
+
+    .doctor-info a {
+        margin-top: 18px;
+
+        font-size: 0.84rem;
+    }
+
+    .doctor-info a svg {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE - 360px / 375px
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .doctor-grid {
+        gap: 14px;
+    }
+
+    .doctor-card {
+        border-radius: 16px;
+    }
+
+    .doctor-image {
+        height: 180px;
+    }
+
+    .doctor-image span {
+        font-size: 3rem;
+    }
+
+    .doctor-info {
+        min-height: 138px;
+
+        padding: 14px;
+    }
+
+    .doctor-info h3 {
+        font-size: 1.02rem;
+    }
+
+    .doctor-info p {
+        font-size: 0.8rem;
+    }
+
+    .doctor-rating {
+        top: 14px;
+        right: 14px;
+
+        font-size: 0.76rem;
+    }
+
+    .doctor-info a {
+        margin-top: 15px;
+
+        font-size: 0.8rem;
+    }
+
+    .doctor-info a svg {
+        width: 15px;
+        height: 15px;
+    }
+}
