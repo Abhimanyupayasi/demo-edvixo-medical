@@ -587,94 +587,836 @@ em {
     gap: 9px;
     margin-top: 22px
 }
+/* =========================================================
+   WHY CHOOSE US
+   CIRCLE + FEATURE PILLS
+========================================================= */
 
 .why-section {
     align-items: center;
     background: var(--navy);
     color: #fff;
     display: grid;
-    gap: 6vw;
-    grid-template-columns: 1fr 1fr;
-    padding: 120px max(5vw, calc((100vw - 1180px)/2))
+    gap: 70px;
+    grid-template-columns: minmax(0, 0.9fr) minmax(500px, 1.1fr);
+    padding: 140px max(5vw, calc((100vw - 1180px) / 2));
+    overflow: hidden;
 }
 
-.why-copy>p:last-child {
+
+/* LEFT CONTENT */
+
+.why-copy {
+    position: relative;
+    z-index: 5;
+}
+
+.why-copy h2 {
+    color: #fff;
+}
+
+.why-copy h2 em {
+    color: var(--primary);
+    font-style: normal;
+}
+
+.why-copy > p:last-child {
     color: #b7d0d3;
     margin-top: 25px;
-    max-width: 330px
+    max-width: 430px;
+    font-size: 1rem;
+    line-height: 1.7;
 }
+
+
+/* =========================================================
+   CIRCLE AREA
+========================================================= */
 
 .why-circle {
-    aspect-ratio: 1;
-    max-width: 500px;
-    position: relative
+    position: relative;
+
+    width: min(560px, 100%);
+    height: 560px;
+
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
+
+/* MAIN CIRCLE */
+
 .why-center {
-    align-items: center;
-    background: #1f5966;
-    border: 1px solid #5db9b5;
-    border-radius: 50%;
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 300px;
+    height: 300px;
+
+    z-index: 5;
+
     display: flex;
     flex-direction: column;
-    height: 42%;
+    align-items: center;
     justify-content: center;
-    left: 29%;
-    position: absolute;
+
     text-align: center;
-    top: 29%;
-    width: 42%
+
+    background: linear-gradient(
+        145deg,
+        #286c78,
+        #1c5b68
+    );
+
+    border: 1px solid #5db9b5;
+    border-radius: 50%;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.25);
 }
+
+
+/* OUTER RING */
+
+.why-center::before {
+    content: "";
+
+    position: absolute;
+
+    inset: -18px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(139, 201, 208, 0.25);
+
+    animation: whyCirclePulse 3s ease-in-out infinite;
+}
+
 
 .why-center svg {
     color: #8ce4dd;
-    margin-bottom: 9px
+
+    width: 40px;
+    height: 40px;
+
+    margin-bottom: 15px;
 }
+
 
 .why-center strong {
+    position: relative;
+    z-index: 2;
+
+    color: #fff;
+
     font-family: var(--font-display);
-    font-size: 1.3rem
+
+    font-size: 1.45rem;
+    line-height: 1.3;
+
+    max-width: 180px;
 }
+
+
+/* =========================================================
+   FEATURE PILLS
+========================================================= */
 
 .why-pill {
+    position: absolute;
+
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 185px;
+    min-height: 58px;
+
+    padding: 12px 18px;
+
     background: #fff;
+
     color: var(--navy);
-    font-size: .65rem;
+
+    border-radius: 7px;
+
+    font-size: 0.78rem;
     font-weight: 700;
-    padding: 10px 13px;
-    position: absolute
+
+    text-align: center;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.15);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
+
+
+/* Hover */
+
+.why-pill:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.22);
+}
+
+
+/* TOP LEFT */
 
 .pill-0 {
-    left: 30%;
-    top: 0
+    top: 25px;
+    left: 0;
 }
+
+
+/* TOP RIGHT */
 
 .pill-1 {
+    top: 25px;
     right: 0;
-    top: 22%
 }
+
+
+/* MIDDLE RIGHT */
 
 .pill-2 {
-    right: 2%;
-    bottom: 18%
+    top: 50%;
+    right: -10px;
+
+    transform: translateY(-50%);
 }
+
+
+/* BOTTOM RIGHT */
 
 .pill-3 {
-    left: 31%;
-    bottom: 0
+    bottom: 25px;
+    right: 0;
 }
+
+
+/* BOTTOM LEFT */
 
 .pill-4 {
+    bottom: 25px;
     left: 0;
-    bottom: 20%
 }
+
+
+/* MIDDLE LEFT */
 
 .pill-5 {
-    left: 0;
-    top: 22%
+    top: 50%;
+    left: -10px;
+
+    transform: translateY(-50%);
 }
 
+
+/* =========================================================
+   CIRCLE ANIMATION
+========================================================= */
+
+@keyframes whyCirclePulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.45;
+    }
+
+    50% {
+        transform: scale(1.08);
+        opacity: 0.12;
+    }
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .why-section {
+        grid-template-columns: 1fr;
+
+        gap: 60px;
+
+        padding-top: 110px;
+        padding-bottom: 100px;
+    }
+
+    .why-copy {
+        text-align: center;
+    }
+
+    .why-copy > p:last-child {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .why-circle {
+        width: 540px;
+        height: 540px;
+
+        max-width: 100%;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .why-section {
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+
+        padding: 100px 20px 80px;
+    }
+
+    .why-copy {
+        text-align: left;
+    }
+
+    .why-copy h2 {
+        font-size: 3.1rem;
+    }
+
+    .why-copy > p:last-child {
+        font-size: 0.92rem;
+    }
+
+    .why-circle {
+        width: 100%;
+        height: 500px;
+    }
+
+    .why-center {
+        width: 210px;
+        height: 210px;
+    }
+
+    .why-center svg {
+        width: 30px;
+        height: 30px;
+
+        margin-bottom: 10px;
+    }
+
+    .why-center strong {
+        font-size: 1.05rem;
+        max-width: 135px;
+    }
+
+    .why-pill {
+        width: 125px;
+        min-height: 48px;
+
+        padding: 9px 7px;
+
+        font-size: 0.65rem;
+
+        white-space: normal;
+    }
+
+    .pill-0 {
+        top: 15px;
+        left: 0;
+    }
+
+    .pill-1 {
+        top: 15px;
+        right: 0;
+    }
+
+    .pill-2 {
+        top: 50%;
+        right: 0;
+
+        transform: translateY(-50%);
+    }
+
+    .pill-3 {
+        bottom: 15px;
+        right: 0;
+    }
+
+    .pill-4 {
+        bottom: 15px;
+        left: 0;
+    }
+
+    .pill-5 {
+        top: 50%;
+        left: 0;
+
+        transform: translateY(-50%);
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+
+    .why-section {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .why-copy h2 {
+        font-size: 2.7rem;
+    }
+
+    .why-circle {
+        height: 450px;
+    }
+
+    .why-center {
+        width: 185px;
+        height: 185px;
+    }
+
+    .why-pill {
+        width: 105px;
+
+        font-size: 0.58rem;
+    }
+}
+/* =========================================================
+   WHY CHOOSE US
+   CIRCLE + FEATURE PILLS
+========================================================= */
+
+.why-section {
+    align-items: center;
+    background: var(--navy);
+    color: #fff;
+    display: grid;
+    gap: 70px;
+    grid-template-columns: minmax(0, 0.9fr) minmax(500px, 1.1fr);
+    padding: 140px max(5vw, calc((100vw - 1180px) / 2));
+    overflow: hidden;
+}
+
+
+/* LEFT CONTENT */
+
+.why-copy {
+    position: relative;
+    z-index: 5;
+}
+
+.why-copy h2 {
+    color: #fff;
+}
+
+.why-copy h2 em {
+    color: var(--primary);
+    font-style: normal;
+}
+
+.why-copy > p:last-child {
+    color: #b7d0d3;
+    margin-top: 25px;
+    max-width: 430px;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   CIRCLE AREA
+========================================================= */
+
+.why-circle {
+    position: relative;
+
+    width: min(560px, 100%);
+    height: 560px;
+
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* MAIN CIRCLE */
+
+.why-center {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 300px;
+    height: 300px;
+
+    z-index: 5;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background: linear-gradient(
+        145deg,
+        #286c78,
+        #1c5b68
+    );
+
+    border: 1px solid #5db9b5;
+    border-radius: 50%;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.25);
+}
+
+
+/* OUTER RING */
+
+.why-center::before {
+    content: "";
+
+    position: absolute;
+
+    inset: -18px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(139, 201, 208, 0.25);
+
+    animation: whyCirclePulse 3s ease-in-out infinite;
+}
+
+
+.why-center svg {
+    color: #8ce4dd;
+
+    width: 40px;
+    height: 40px;
+
+    margin-bottom: 15px;
+}
+
+
+.why-center strong {
+    position: relative;
+    z-index: 2;
+
+    color: #fff;
+
+    font-family: var(--font-display);
+
+    font-size: 1.45rem;
+    line-height: 1.3;
+
+    max-width: 180px;
+}
+
+
+/* =========================================================
+   FEATURE PILLS
+========================================================= */
+
+.why-pill {
+    position: absolute;
+
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 185px;
+    min-height: 58px;
+
+    padding: 12px 18px;
+
+    background: #fff;
+
+    color: var(--navy);
+
+    border-radius: 7px;
+
+    font-size: 0.78rem;
+    font-weight: 700;
+
+    text-align: center;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.15);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* Hover */
+
+.why-pill:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.22);
+}
+
+
+/* TOP LEFT */
+
+.pill-0 {
+    top: 25px;
+    left: 0;
+}
+
+
+/* TOP RIGHT */
+
+.pill-1 {
+    top: 25px;
+    right: 0;
+}
+
+
+/* MIDDLE RIGHT */
+
+.pill-2 {
+    top: 50%;
+    right: -10px;
+
+    transform: translateY(-50%);
+}
+
+
+/* BOTTOM RIGHT */
+
+.pill-3 {
+    bottom: 25px;
+    right: 0;
+}
+
+
+/* BOTTOM LEFT */
+
+.pill-4 {
+    bottom: 25px;
+    left: 0;
+}
+
+
+/* MIDDLE LEFT */
+
+.pill-5 {
+    top: 50%;
+    left: -10px;
+
+    transform: translateY(-50%);
+}
+
+
+/* =========================================================
+   CIRCLE ANIMATION
+========================================================= */
+
+@keyframes whyCirclePulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.45;
+    }
+
+    50% {
+        transform: scale(1.08);
+        opacity: 0.12;
+    }
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .why-section {
+        grid-template-columns: 1fr;
+
+        gap: 60px;
+
+        padding-top: 110px;
+        padding-bottom: 100px;
+    }
+
+    .why-copy {
+        text-align: center;
+    }
+
+    .why-copy > p:last-child {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .why-circle {
+        width: 540px;
+        height: 540px;
+
+        max-width: 100%;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .why-section {
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+
+        padding: 100px 20px 80px;
+    }
+
+    .why-copy {
+        text-align: left;
+    }
+
+    .why-copy h2 {
+        font-size: 3.1rem;
+    }
+
+    .why-copy > p:last-child {
+        font-size: 0.92rem;
+    }
+
+    .why-circle {
+        width: 100%;
+        height: 500px;
+    }
+
+    .why-center {
+        width: 210px;
+        height: 210px;
+    }
+
+    .why-center svg {
+        width: 30px;
+        height: 30px;
+
+        margin-bottom: 10px;
+    }
+
+    .why-center strong {
+        font-size: 1.05rem;
+        max-width: 135px;
+    }
+
+    .why-pill {
+        width: 125px;
+        min-height: 48px;
+
+        padding: 9px 7px;
+
+        font-size: 0.65rem;
+
+        white-space: normal;
+    }
+
+    .pill-0 {
+        top: 15px;
+        left: 0;
+    }
+
+    .pill-1 {
+        top: 15px;
+        right: 0;
+    }
+
+    .pill-2 {
+        top: 50%;
+        right: 0;
+
+        transform: translateY(-50%);
+    }
+
+    .pill-3 {
+        bottom: 15px;
+        right: 0;
+    }
+
+    .pill-4 {
+        bottom: 15px;
+        left: 0;
+    }
+
+    .pill-5 {
+        top: 50%;
+        left: 0;
+
+        transform: translateY(-50%);
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+
+    .why-section {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .why-copy h2 {
+        font-size: 2.7rem;
+    }
+
+    .why-circle {
+        height: 450px;
+    }
+
+    .why-center {
+        width: 185px;
+        height: 185px;
+    }
+
+    .why-pill {
+        width: 105px;
+
+        font-size: 0.58rem;
+    }
+}
 .doctors-section {
     background: #fff;
     max-width: none;
@@ -2589,4 +3331,1959 @@ footer {
         width: 15px;
         height: 15px;
     }
+}
+/* =========================================
+   SERVICES MOTION
+========================================= */
+
+.service-card {
+    position: relative;
+    cursor: pointer;
+
+    transition:
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.service-card:hover {
+    box-shadow: 0 18px 40px rgba(23, 50, 60, 0.12);
+}
+
+.service-icon {
+    transform-origin: center;
+}
+
+.service-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 20px;
+
+    color: var(--primary);
+}
+
+.service-arrow svg {
+    width: 19px;
+    height: 19px;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .service-card:hover {
+        transform: none;
+    }
+
+    .service-arrow {
+        margin-top: 16px;
+    }
+}
+/* =========================================================
+   ABOUT SECTION - MOTION
+========================================================= */
+
+.about-section {
+    overflow: hidden;
+}
+
+.about-grid {
+    position: relative;
+}
+
+
+/* Image */
+
+.about-section .image-frame {
+    overflow: hidden;
+
+    transform-origin: center;
+}
+
+.about-section .image-frame img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    will-change: transform;
+}
+
+
+/* Content */
+
+.about-content {
+    position: relative;
+}
+
+.about-content > p {
+    line-height: 1.75;
+}
+
+
+/* About statistics */
+
+.about-points {
+    display: flex;
+    gap: 45px;
+
+    margin: 28px 0;
+}
+
+.about-points div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.about-points strong {
+    color: var(--primary);
+
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.about-points span {
+    color: #718087;
+
+    font-size: 0.82rem;
+}
+
+
+/* Button */
+
+.about-content .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .about-points {
+        gap: 30px;
+        margin: 24px 0;
+    }
+
+    .about-points strong {
+        font-size: 1.7rem;
+    }
+
+    .about-points span {
+        font-size: 0.78rem;
+    }
+}
+
+
+@media (max-width: 520px) {
+
+    .about-points {
+        gap: 25px;
+        flex-wrap: wrap;
+    }
+
+    .about-points strong {
+        font-size: 1.55rem;
+    }
+
+    .about-content > p {
+        font-size: 0.92rem;
+        line-height: 1.65;
+    }
+
+    .about-content .button {
+        width: 100%;
+        justify-content: center;
+    }
+}
+/* =========================================
+   STATS MOTION
+========================================= */
+
+.stats-section {
+    position: relative;
+}
+
+.stats-section > div {
+    cursor: default;
+
+    transition:
+        transform 0.25s ease,
+        opacity 0.25s ease;
+}
+
+.stats-section strong {
+    display: block;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .stats-section {
+        gap: 22px;
+    }
+
+    .stats-section > div {
+        min-width: 0;
+    }
+}
+/* =========================================================
+   DOCTORS SECTION - FINAL RESPONSIVE FIX
+========================================================= */
+
+.doctors-section {
+    width: 100%;
+    overflow: hidden;
+}
+
+.doctor-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+}
+
+
+/* Doctor Card */
+
+.doctor-card {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    border-radius: 24px;
+    background: #f4f9fa;
+    border: 1px solid #e2ecee;
+
+    box-shadow: 0 12px 35px rgba(23, 50, 60, 0.07);
+
+    transition:
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+/* Doctor Image Area */
+
+.doctor-image {
+    position: relative;
+
+    width: 100%;
+    height: 240px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        #dceff1,
+        #eef6f7
+    );
+}
+
+
+/* Different background for each card */
+
+.doctor-card:nth-child(2) .doctor-image {
+    background: linear-gradient(
+        135deg,
+        #e4f0df,
+        #f1f7ef
+    );
+}
+
+.doctor-card:nth-child(3) .doctor-image {
+    background: linear-gradient(
+        135deg,
+        #f0e4e4,
+        #f8eeee
+    );
+}
+
+.doctor-card:nth-child(4) .doctor-image {
+    background: linear-gradient(
+        135deg,
+        #e2eaf4,
+        #f1f5fa
+    );
+}
+
+
+/* Initials */
+
+.doctor-initials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    font-size: 4rem;
+    font-weight: 500;
+
+    color: #4e8e94;
+
+    user-select: none;
+}
+
+.doctor-card:nth-child(2) .doctor-initials {
+    color: #67966f;
+}
+
+.doctor-card:nth-child(3) .doctor-initials {
+    color: #a97979;
+}
+
+.doctor-card:nth-child(4) .doctor-initials {
+    color: #66809f;
+}
+
+
+/* Doctor Information */
+
+.doctor-info {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    min-width: 0;
+
+    padding: 24px;
+}
+
+
+/* Name */
+
+.doctor-info h3 {
+    width: 100%;
+
+    margin: 0 0 8px;
+
+    color: var(--foreground);
+
+    font-size: 1.35rem;
+    font-weight: 600;
+
+    line-height: 1.25;
+
+    white-space: normal;
+}
+
+
+/* Role */
+
+.doctor-info > p {
+    width: 100%;
+
+    margin: 0 0 6px;
+
+    color: #718087;
+
+    font-size: 0.9rem;
+
+    line-height: 1.45;
+
+    white-space: normal;
+}
+
+
+/* Experience */
+
+.doctor-info > p:nth-of-type(2) {
+    margin-bottom: 18px;
+}
+
+
+/* Rating */
+
+.doctor-rating {
+    position: absolute;
+
+    top: 24px;
+    right: 24px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+
+    color: #d99a1b;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.doctor-rating svg {
+    width: 15px;
+    height: 15px;
+
+    color: #e3a51c;
+}
+
+
+/* Profile Link */
+
+.doctor-profile-link {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: auto;
+
+    color: var(--primary);
+
+    font-size: 0.9rem;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition:
+        gap 0.25s ease,
+        color 0.25s ease;
+}
+
+.doctor-profile-link:hover {
+    gap: 12px;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .doctor-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .doctor-image {
+        height: 230px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .doctor-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .doctor-card {
+        border-radius: 20px;
+    }
+
+    .doctor-image {
+        height: 210px;
+    }
+
+    .doctor-initials {
+        font-size: 3.5rem;
+    }
+
+    .doctor-info {
+        padding: 20px;
+    }
+
+    .doctor-info h3 {
+        font-size: 1.2rem;
+
+        padding-right: 65px;
+    }
+
+    .doctor-info > p {
+        font-size: 0.86rem;
+    }
+
+    .doctor-rating {
+        top: 20px;
+        right: 20px;
+    }
+
+    .doctor-profile-link {
+        font-size: 0.85rem;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+
+    .doctor-grid {
+        gap: 16px;
+    }
+
+    .doctor-image {
+        height: 190px;
+    }
+
+    .doctor-info {
+        padding: 18px;
+    }
+
+    .doctor-info h3 {
+        font-size: 1.1rem;
+    }
+
+    .doctor-rating {
+        top: 18px;
+        right: 18px;
+    }
+}
+/* =========================================================
+   FACILITIES - MOTION
+========================================================= */
+
+.facilities-section {
+    overflow: hidden;
+}
+
+.facilities-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+
+    width: 100%;
+}
+
+.facility-card {
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    min-width: 0;
+
+    padding: 24px;
+
+    background: #f3f8f9;
+
+    border: 1px solid #e1ebed;
+
+    border-radius: 18px;
+
+    cursor: pointer;
+
+    transition:
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.facility-card:hover {
+    border-color: rgba(23, 50, 60, 0.15);
+
+    box-shadow:
+        0 16px 35px rgba(23, 50, 60, 0.10);
+}
+
+.facility-number {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 14px;
+
+    background: #dff2f3;
+
+    color: var(--primary);
+
+    font-size: 0.8rem;
+    font-weight: 800;
+
+    transition:
+        transform 0.3s ease;
+}
+
+.facility-content {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    width: 100%;
+
+    min-width: 0;
+}
+
+.facility-content h3 {
+    margin: 0;
+
+    color: var(--foreground);
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    line-height: 1.35;
+}
+
+.facility-check {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 30px;
+    height: 30px;
+
+    border-radius: 50%;
+
+    background: var(--primary);
+
+    color: #fff;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 950px) {
+
+    .facilities-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .facilities-grid {
+        grid-template-columns: 1fr;
+
+        gap: 14px;
+    }
+
+    .facility-card {
+        padding: 18px;
+
+        border-radius: 16px;
+    }
+
+    .facility-number {
+        width: 42px;
+        height: 42px;
+
+        border-radius: 12px;
+    }
+
+    .facility-content h3 {
+        font-size: 0.95rem;
+    }
+
+    .facility-check {
+        width: 28px;
+        height: 28px;
+    }
+}
+/* =========================================================
+   FIX: FACILITIES SECTION TOP SPACING
+========================================================= */
+
+.facilities-section {
+    position: relative;
+    padding-top: 140px !important;
+    overflow: hidden;
+}
+
+/* Keep heading completely below fixed header */
+.facilities-section .section-heading {
+    position: relative;
+    z-index: 2;
+    margin-top: 0;
+}
+
+/* Facilities cards */
+.facilities-section .facilities-grid {
+    position: relative;
+    z-index: 2;
+    margin-top: 45px;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 950px) {
+
+    .facilities-section {
+        padding-top: 120px !important;
+    }
+
+    .facilities-section .facilities-grid {
+        margin-top: 35px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .facilities-section {
+        padding-top: 105px !important;
+    }
+
+    .facilities-section .section-heading {
+        margin-bottom: 25px;
+    }
+
+    .facilities-section .facilities-grid {
+        margin-top: 25px;
+    }
+}
+/* =========================================================
+   WHY CHOOSE US - PREMIUM MOTION
+========================================================= */
+
+.why-section {
+    position: relative;
+
+    padding-top: 140px !important;
+    padding-bottom: 120px;
+
+    overflow: hidden;
+
+    background: #233f40;
+}
+
+.why-content {
+    display: grid;
+
+    grid-template-columns:
+        minmax(300px, 0.9fr)
+        minmax(500px, 1.1fr);
+
+    align-items: center;
+
+    gap: 60px;
+
+    width: 100%;
+}
+
+.why-heading {
+    position: relative;
+    z-index: 2;
+}
+
+.why-heading .kicker {
+    color: #8bc9d0;
+}
+
+.why-heading h2 {
+    margin: 16px 0 30px;
+
+    color: #fff;
+
+    font-size: clamp(3.5rem, 6vw, 6rem);
+
+    line-height: 0.95;
+
+    letter-spacing: -0.055em;
+}
+
+.why-heading h2 em {
+    color: #c5a36d;
+
+    font-style: normal;
+}
+
+.why-description {
+    max-width: 500px;
+
+    color: #b9d2d5;
+
+    font-size: 1.1rem;
+
+    line-height: 1.7;
+}
+
+
+/* Visual */
+
+.why-visual {
+    position: relative;
+
+    min-height: 520px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* Main circle */
+
+.why-circle {
+    position: relative;
+    z-index: 2;
+
+    width: 310px;
+    height: 310px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            145deg,
+            #286c78,
+            #1c5b68
+        );
+
+    border: 1px solid #5fbac3;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.22);
+}
+
+.why-circle::before {
+    content: '';
+
+    position: absolute;
+
+    inset: -14px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(139, 201, 208, 0.25);
+
+    animation: whyPulse 3s ease-in-out infinite;
+}
+
+.why-icon {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 20px;
+
+    color: #8ee1e0;
+}
+
+.why-icon svg {
+    width: 38px;
+    height: 38px;
+}
+
+.why-circle h3 {
+    margin: 0;
+
+    color: #fff;
+
+    font-size: 1.55rem;
+
+    line-height: 1.35;
+
+    font-weight: 700;
+}
+
+
+/* Feature cards */
+
+.why-features {
+    position: absolute;
+
+    inset: 0;
+}
+
+.why-feature {
+    position: absolute;
+
+    padding: 15px 24px;
+
+    background: #fff;
+
+    color: #17323c;
+
+    border-radius: 4px;
+
+    font-size: 0.9rem;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.12);
+
+    white-space: nowrap;
+
+    cursor: pointer;
+}
+
+.why-feature-0 {
+    top: 5%;
+    left: 5%;
+}
+
+.why-feature-1 {
+    top: 5%;
+    right: 3%;
+}
+
+.why-feature-2 {
+    top: 42%;
+    left: 0;
+}
+
+.why-feature-3 {
+    top: 42%;
+    right: 0;
+}
+
+.why-feature-4 {
+    bottom: 5%;
+    left: 5%;
+}
+
+.why-feature-5 {
+    bottom: 5%;
+    right: 3%;
+}
+
+
+@keyframes whyPulse {
+    0%,
+    100% {
+        transform: scale(1);
+
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: scale(1.08);
+
+        opacity: 0.15;
+    }
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .why-content {
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+    }
+
+    .why-heading {
+        text-align: center;
+    }
+
+    .why-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .why-visual {
+        min-height: 500px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .why-section {
+        padding-top: 105px !important;
+
+        padding-bottom: 70px;
+    }
+
+    .why-heading h2 {
+        font-size: 3.2rem;
+
+        line-height: 0.98;
+    }
+
+    .why-description {
+        font-size: 0.95rem;
+    }
+
+    .why-visual {
+        min-height: auto;
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 30px;
+    }
+
+    .why-circle {
+        width: 245px;
+        height: 245px;
+    }
+
+    .why-circle h3 {
+        font-size: 1.25rem;
+    }
+
+    .why-icon svg {
+        width: 32px;
+        height: 32px;
+    }
+
+    .why-features {
+        position: static;
+
+        width: 100%;
+
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 12px;
+    }
+
+    .why-feature {
+        position: static;
+
+        width: 100%;
+
+        padding: 14px 10px;
+
+        text-align: center;
+
+        white-space: normal;
+
+        font-size: 0.75rem;
+
+        border-radius: 10px;
+    }
+}
+/* =========================================================
+   TESTIMONIALS - PREMIUM MOTION
+========================================================= */
+
+.testimonials-section {
+    position: relative;
+
+    padding-top: 140px !important;
+    padding-bottom: 120px;
+
+    overflow: hidden;
+
+    background: #f7f2ea;
+}
+
+.testimonials-heading {
+    align-items: flex-end;
+}
+
+.testimonials-heading h2 {
+    margin-top: 16px;
+}
+
+.testimonials-heading h2 em {
+    color: var(--primary);
+    font-style: normal;
+}
+
+.testimonials-intro {
+    max-width: 420px;
+
+    margin-bottom: 10px;
+
+    color: #6c7f83;
+
+    font-size: 1rem;
+
+    line-height: 1.7;
+}
+
+
+/* Grid */
+
+.testimonials-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 22px;
+
+    margin-top: 55px;
+}
+
+
+/* Card */
+
+.testimonial-card {
+    position: relative;
+
+    min-height: 310px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    padding: 34px;
+
+    background: #fff;
+
+    border: 1px solid #e4eaeb;
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 10px 35px rgba(23, 50, 60, 0.06);
+
+    overflow: hidden;
+
+    cursor: pointer;
+}
+
+.testimonial-card::before {
+    content: '';
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background: var(--primary);
+
+    transform: scaleX(0);
+
+    transform-origin: left;
+
+    transition: transform 0.4s ease;
+}
+
+.testimonial-card:hover::before {
+    transform: scaleX(1);
+}
+
+
+/* Quote */
+
+.testimonial-quote {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+
+    margin-bottom: 24px;
+
+    border-radius: 16px;
+
+    background: #e0f3f4;
+
+    color: var(--primary);
+}
+
+.testimonial-quote svg {
+    width: 25px;
+    height: 25px;
+}
+
+
+/* Stars */
+
+.testimonial-stars {
+    display: flex;
+
+    gap: 4px;
+
+    margin-bottom: 18px;
+
+    color: #c5a36d;
+}
+
+.testimonial-stars span {
+    display: flex;
+}
+
+
+/* Text */
+
+.testimonial-text {
+    margin: 0;
+
+    color: #29434b;
+
+    font-size: 1.15rem;
+
+    line-height: 1.75;
+
+    flex: 1;
+}
+
+
+/* Author */
+
+.testimonial-author {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 30px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #edf1f2;
+}
+
+.testimonial-avatar {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 45px;
+    height: 45px;
+
+    border-radius: 50%;
+
+    background: var(--primary);
+
+    color: #fff;
+
+    font-size: 0.8rem;
+
+    font-weight: 800;
+}
+
+.testimonial-author strong {
+    display: block;
+
+    color: #17323c;
+
+    font-size: 0.95rem;
+}
+
+.testimonial-author small {
+    display: block;
+
+    margin-top: 3px;
+
+    color: #8a9a9e;
+
+    font-size: 0.75rem;
+}
+
+.testimonial-arrow {
+    margin-left: auto;
+
+    color: #c5a36d;
+
+    transition:
+        transform 0.3s ease;
+}
+
+.testimonial-card:hover .testimonial-arrow {
+    transform: translateX(5px);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .testimonials-section {
+        padding-top: 120px !important;
+    }
+
+    .testimonials-heading {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 20px;
+    }
+
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+
+        margin-top: 40px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .testimonials-section {
+        padding-top: 105px !important;
+        padding-bottom: 70px;
+    }
+
+    .testimonials-heading h2 {
+        font-size: 3rem;
+
+        line-height: 1;
+    }
+
+    .testimonials-intro {
+        font-size: 0.9rem;
+
+        line-height: 1.6;
+    }
+
+    .testimonials-grid {
+        gap: 16px;
+
+        margin-top: 30px;
+    }
+
+    .testimonial-card {
+        min-height: 0;
+
+        padding: 24px;
+
+        border-radius: 20px;
+    }
+
+    .testimonial-text {
+        font-size: 1rem;
+
+        line-height: 1.65;
+    }
+
+    .testimonial-author {
+        margin-top: 24px;
+    }
+}
+/* =========================================================
+   GLOBAL FIX FOR FIXED HEADER OVERLAP
+========================================================= */
+
+:root {
+    --header-height: 82px;
+}
+
+html {
+    scroll-padding-top: var(--header-height);
+}
+
+/* All main sections */
+.content-section,
+.doctors-section,
+.services-section,
+.facilities-section,
+.why-section,
+.appointment-section,
+.blog-section,
+.contact-section,
+.testimonials-section {
+    position: relative;
+    scroll-margin-top: var(--header-height);
+}
+
+/* Prevent first content from going behind fixed header */
+main {
+    position: relative;
+    z-index: 1;
+}
+
+/* Mobile */
+@media (max-width: 800px) {
+    :root {
+        --header-height: 68px;
+    }
+}
+
+@media (max-width: 520px) {
+    :root {
+        --header-height: 66px;
+    }
+}
+/* =========================================
+   ABOUT US IMAGE SIZE FIX
+========================================= */
+
+.about-section img {
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border-radius: 32px;
+}
+
+
+/* Desktop */
+@media (min-width: 1000px) {
+    .about-section img {
+        height: 520px;
+        max-height: 520px;
+    }
+}
+
+
+/* Tablet */
+@media (max-width: 999px) {
+    .about-section img {
+        height: 420px;
+        max-height: 420px;
+        border-radius: 24px;
+    }
+}
+
+
+/* Mobile */
+@media (max-width: 600px) {
+    .about-section img {
+        height: 280px;
+        max-height: 280px;
+        border-radius: 20px;
+    }
+}
+/* =========================================================
+   ABOUT PAGE / TOP CONTENT FIX
+   Fixed header ke neeche content hide na ho
+========================================================= */
+
+main > .content-section:first-child {
+    padding-top: 150px !important;
+}
+
+
+/* Desktop */
+@media (min-width: 801px) {
+    main > .content-section:first-child {
+        padding-top: 150px !important;
+    }
+}
+
+
+/* Tablet */
+@media (max-width: 800px) {
+    main > .content-section:first-child {
+        padding-top: 120px !important;
+    }
+}
+
+
+/* Mobile */
+@media (max-width: 520px) {
+    main > .content-section:first-child {
+        padding-top: 100px !important;
+    }
+}
+/* =========================================================
+   FINAL GLOBAL LAYOUT FIX
+   Paste this at the VERY END of globals.css
+========================================================= */
+
+/* ---------- Fixed Header Protection ---------- */
+
+main {
+  position: relative;
+}
+
+.content-section,
+section:not(.hero-hospital) {
+  scroll-margin-top: 100px;
+}
+
+
+/* ---------- Prevent Section Content From Hiding ---------- */
+
+.content-section {
+  position: relative;
+  overflow: visible;
+  padding-top: 90px !important;
+}
+
+.section-heading {
+  position: relative;
+  z-index: 5;
+}
+
+
+/* =========================================================
+   TESTIMONIALS
+========================================================= */
+
+.testimonials-section {
+  position: relative !important;
+  width: 100% !important;
+
+  padding: 90px 7vw 80px !important;
+
+  overflow: hidden !important;
+
+  background: #f7f2ea !important;
+}
+
+
+/* Heading */
+
+.testimonials-section .testimonials-heading {
+  position: relative !important;
+
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+
+  width: 100% !important;
+  max-width: 1200px !important;
+
+  margin: 0 auto !important;
+
+  gap: 40px !important;
+}
+
+.testimonials-section .testimonials-heading > div {
+  position: relative !important;
+
+  width: 100% !important;
+  max-width: 700px !important;
+}
+
+.testimonials-section .testimonials-heading h2 {
+  margin: 12px 0 0 !important;
+
+  font-size: clamp(3rem, 5vw, 5rem) !important;
+  line-height: 0.98 !important;
+}
+
+.testimonials-section .testimonials-heading h2 em {
+  color: var(--primary) !important;
+  font-style: normal !important;
+}
+
+
+/* Intro text */
+
+.testimonials-section .testimonials-intro {
+  max-width: 430px !important;
+
+  margin: 15px 0 0 auto !important;
+
+  font-size: 1rem !important;
+  line-height: 1.7 !important;
+
+  color: #71858a !important;
+}
+
+
+/* =========================================================
+   TESTIMONIAL GRID
+========================================================= */
+
+.testimonials-section .testimonials-grid {
+  position: relative !important;
+
+  display: grid !important;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+
+  gap: 28px !important;
+
+  width: 100% !important;
+  max-width: 1200px !important;
+
+  margin: 55px auto 0 !important;
+}
+
+
+/* =========================================================
+   TESTIMONIAL CARD
+========================================================= */
+
+.testimonials-section .testimonial-card {
+  position: relative !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+
+  min-height: 360px !important;
+
+  padding: 32px !important;
+
+  background: #ffffff !important;
+
+  border: 1px solid #e4e9ea !important;
+  border-radius: 26px !important;
+
+  overflow: hidden !important;
+
+  box-shadow: 0 12px 35px rgba(30, 55, 60, 0.07) !important;
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease !important;
+}
+
+.testimonials-section .testimonial-card:hover {
+  transform: translateY(-6px) !important;
+
+  box-shadow: 0 20px 45px rgba(30, 55, 60, 0.12) !important;
+}
+
+
+/* Gold top line */
+
+.testimonials-section .testimonial-card::before {
+  content: "" !important;
+
+  position: absolute !important;
+
+  top: 0 !important;
+  left: 0 !important;
+
+  width: 100% !important;
+  height: 4px !important;
+
+  background: var(--primary) !important;
+
+  transform: scaleX(0) !important;
+  transform-origin: left !important;
+
+  transition: transform 0.35s ease !important;
+}
+
+.testimonials-section .testimonial-card:hover::before {
+  transform: scaleX(1) !important;
+}
+
+
+/* =========================================================
+   QUOTE
+========================================================= */
+
+.testimonials-section .testimonial-quote {
+  display: flex !important;
+
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 52px !important;
+  height: 52px !important;
+
+  margin-bottom: 20px !important;
+
+  border-radius: 16px !important;
+
+  background: #dff3f4 !important;
+
+  color: var(--primary) !important;
+}
+
+.testimonials-section .testimonial-quote svg {
+  width: 25px !important;
+  height: 25px !important;
+}
+
+
+/* =========================================================
+   STARS
+========================================================= */
+
+.testimonials-section .testimonial-stars {
+  display: flex !important;
+
+  align-items: center !important;
+
+  gap: 4px !important;
+
+  margin-bottom: 18px !important;
+
+  color: #c5a36d !important;
+}
+
+
+/* =========================================================
+   REVIEW TEXT
+========================================================= */
+
+.testimonials-section .testimonial-text {
+  margin: 0 !important;
+
+  color: #60777d !important;
+
+  font-size: 1.05rem !important;
+  line-height: 1.75 !important;
+
+  flex: 1 !important;
+}
+
+
+/* =========================================================
+   AUTHOR
+========================================================= */
+
+.testimonials-section .testimonial-author {
+  display: flex !important;
+
+  align-items: center !important;
+
+  gap: 13px !important;
+
+  margin-top: 28px !important;
+  padding-top: 20px !important;
+
+  border-top: 1px solid #e9eeee !important;
+}
+
+.testimonials-section .testimonial-avatar {
+  display: flex !important;
+
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 46px !important;
+  height: 46px !important;
+
+  flex-shrink: 0 !important;
+
+  border-radius: 50% !important;
+
+  background: var(--primary) !important;
+
+  color: #fff !important;
+
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+}
+
+.testimonials-section .testimonial-author strong {
+  display: block !important;
+
+  color: #17323c !important;
+
+  font-size: 1rem !important;
+}
+
+.testimonials-section .testimonial-author small {
+  display: block !important;
+
+  margin-top: 3px !important;
+
+  color: #8a9a9e !important;
+}
+
+.testimonials-section .testimonial-arrow {
+  margin-left: auto !important;
+
+  color: var(--primary) !important;
+
+  transition: transform 0.3s ease !important;
+}
+
+.testimonials-section .testimonial-card:hover .testimonial-arrow {
+  transform: translateX(6px) !important;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+  .content-section,
+  section:not(.hero-hospital) {
+    padding-top: 75px !important;
+  }
+
+  .testimonials-section {
+    padding: 75px 5vw 65px !important;
+  }
+
+  .testimonials-section .testimonials-heading {
+    flex-direction: column !important;
+    gap: 15px !important;
+  }
+
+  .testimonials-section .testimonials-intro {
+    margin: 0 !important;
+    max-width: 600px !important;
+  }
+
+  .testimonials-section .testimonials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+
+    gap: 20px !important;
+
+    margin-top: 40px !important;
+  }
+
+  .testimonials-section .testimonial-card {
+    min-height: 330px !important;
+
+    padding: 26px !important;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+  .content-section,
+  section:not(.hero-hospital) {
+    padding-top: 70px !important;
+  }
+
+  .testimonials-section {
+    padding: 70px 20px 55px !important;
+  }
+
+  .testimonials-section .testimonials-heading {
+    display: block !important;
+
+    width: 100% !important;
+
+    margin: 0 !important;
+  }
+
+  .testimonials-section .testimonials-heading h2 {
+    margin-top: 10px !important;
+
+    font-size: clamp(2.5rem, 12vw, 3.5rem) !important;
+
+    line-height: 1 !important;
+  }
+
+  .testimonials-section .testimonials-intro {
+    margin-top: 20px !important;
+
+    max-width: 100% !important;
+
+    font-size: 0.95rem !important;
+  }
+
+  .testimonials-section .testimonials-grid {
+    display: grid !important;
+
+    grid-template-columns: 1fr !important;
+
+    gap: 18px !important;
+
+    margin-top: 32px !important;
+  }
+
+  .testimonials-section .testimonial-card {
+    min-height: auto !important;
+
+    padding: 24px !important;
+
+    border-radius: 20px !important;
+  }
+
+  .testimonials-section .testimonial-text {
+    font-size: 0.98rem !important;
+
+    line-height: 1.65 !important;
+  }
+
+  .testimonials-section .testimonial-author {
+    margin-top: 22px !important;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+
+  .testimonials-section {
+    padding: 60px 16px 50px !important;
+  }
+
+  .testimonials-section .testimonial-card {
+    padding: 20px !important;
+  }
+
+  .testimonials-section .testimonial-quote {
+    width: 46px !important;
+    height: 46px !important;
+  }
 }

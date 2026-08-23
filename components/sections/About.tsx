@@ -1,66 +1,246 @@
-import { ArrowRight, Check } from 'lucide-react'
-import Link from 'next/link'
+'use client'
 
-const benefits = [
-  'Experienced Medical Professionals',
-  'Advanced Medical Technology',
-  'Patient-Centered Care',
-  '24/7 Support',
-]
+import { motion } from 'motion/react'
+import { ArrowRight } from 'lucide-react'
+import Link from 'next/link'
 
 export default function About() {
   return (
-    <section className="content-section about">
-      <div className="section-intro">
-        <p className="kicker">ABOUT OUR HOSPITAL</p>
+    <section className="content-section about-section">
 
-        <h2>
-          Compassionate care.
-          <br />
-          <em>Advanced medicine.</em>
-        </h2>
-      </div>
+      <motion.div
+        className="section-intro"
+        initial={{
+          opacity: 0,
+          y: 35,
+        }}
+        whileInView={{
+          opacity: 1,
+          y: 0,
+        }}
+        viewport={{
+          once: true,
+          amount: 0.2,
+        }}
+        transition={{
+          duration: 0.7,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+      >
+        <div>
+          <p className="kicker">
+            ABOUT MEDICARE+
+          </p>
+
+          <h2>
+            Healthcare with
+            <br />
+            <em>heart and purpose.</em>
+          </h2>
+        </div>
+
+        <Link
+          href="/about"
+          className="section-link"
+        >
+          Learn More
+          <ArrowRight />
+        </Link>
+      </motion.div>
+
 
       <div className="about-grid">
-        <div className="image-frame">
-          <img
+
+        {/* IMAGE */}
+
+        <motion.div
+          className="image-frame"
+
+          initial={{
+            opacity: 0,
+            x: -60,
+            scale: 0.95,
+          }}
+
+          whileInView={{
+            opacity: 1,
+            x: 0,
+            scale: 1,
+          }}
+
+          viewport={{
+            once: true,
+            amount: 0.2,
+          }}
+
+          transition={{
+            duration: 0.9,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+
+          whileHover={{
+            scale: 1.015,
+          }}
+        >
+          <motion.img
             src="/care-team.png"
-            alt="MediCare medical team in a modern hospital"
+            alt="MediCare healthcare team"
+
+            initial={{
+              scale: 1.08,
+            }}
+
+            whileInView={{
+              scale: 1,
+            }}
+
+            viewport={{
+              once: true,
+            }}
+
+            transition={{
+              duration: 1.2,
+              ease: 'easeOut',
+            }}
+
+            whileHover={{
+              scale: 1.05,
+            }}
           />
-        </div>
+        </motion.div>
 
-        <div className="about-copy">
-          <p className="lead">
-            We are committed to providing high-quality
-            healthcare through experienced medical
-            professionals, modern technology and
-            personalized treatment.
-          </p>
 
-          <p>
-            Our goal is simple — to make every patient feel
-            safe, respected and cared for throughout their
-            healthcare journey.
-          </p>
+        {/* CONTENT */}
 
-          <ul>
-            {benefits.map((benefit) => (
-              <li key={benefit}>
-                <Check />
-                {benefit}
-              </li>
-            ))}
-          </ul>
+        <motion.div
+          className="about-content"
 
-          <Link
-            className="text-link"
-            href="/about"
+          initial="hidden"
+          whileInView="show"
+
+          viewport={{
+            once: true,
+            amount: 0.2,
+          }}
+
+          variants={{
+            hidden: {},
+            show: {
+              transition: {
+                staggerChildren: 0.15,
+              },
+            },
+          }}
+        >
+
+          <motion.p
+            variants={{
+              hidden: {
+                opacity: 0,
+                y: 30,
+              },
+
+              show: {
+                opacity: 1,
+                y: 0,
+
+                transition: {
+                  duration: 0.65,
+                },
+              },
+            }}
           >
-            Learn More About Us
-            <ArrowRight />
-          </Link>
-        </div>
+            At MediCare+, we believe healthcare should
+            be accessible, compassionate and centered
+            around every patient.
+          </motion.p>
+
+
+          <motion.p
+            variants={{
+              hidden: {
+                opacity: 0,
+                y: 30,
+              },
+
+              show: {
+                opacity: 1,
+                y: 0,
+
+                transition: {
+                  duration: 0.65,
+                },
+              },
+            }}
+          >
+            Our experienced medical professionals combine
+            advanced technology with personalized care
+            to deliver better health outcomes for you
+            and your family.
+          </motion.p>
+
+
+          <motion.div
+            className="about-points"
+
+            variants={{
+              hidden: {
+                opacity: 0,
+                y: 25,
+              },
+
+              show: {
+                opacity: 1,
+                y: 0,
+
+                transition: {
+                  duration: 0.6,
+                },
+              },
+            }}
+          >
+            <div>
+              <strong>10+</strong>
+              <span>Years of Experience</span>
+            </div>
+
+            <div>
+              <strong>50+</strong>
+              <span>Expert Doctors</span>
+            </div>
+          </motion.div>
+
+
+          <motion.div
+            variants={{
+              hidden: {
+                opacity: 0,
+                y: 25,
+              },
+
+              show: {
+                opacity: 1,
+                y: 0,
+
+                transition: {
+                  duration: 0.6,
+                },
+              },
+            }}
+          >
+            <Link
+              href="/about"
+              className="button button-teal"
+            >
+              Discover Our Story
+              <ArrowRight />
+            </Link>
+          </motion.div>
+
+        </motion.div>
+
       </div>
+
     </section>
   )
 }
