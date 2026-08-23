@@ -53,7 +53,7 @@ export default function Stats() {
               show: {
                 opacity: 1,
                 y: 0,
-                scale: 1.25,
+                scale: 1,
 
                 transition: {
                   duration: 0.7,
