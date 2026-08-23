@@ -13,10 +13,10 @@ const navItems = [
     name: "About Us",
     href: "/about",
   },
-  {
-    name: "Departments",
-    href: "/departments",
-  },
+  // {
+  //   name: "Departments",
+  //   href: "/departments",
+  // },
   {
     name: "Doctors",
     href: "/doctors",
@@ -84,13 +84,6 @@ export default function Header() {
           </Link>
         ))}
 
-        <a
-          className="emergency-link"
-          href="tel:+911234567890"
-        >
-          <Phone size={14} />
-          Emergency
-        </a>
 
         <Link
           href="/appointment"
