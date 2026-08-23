@@ -50,7 +50,7 @@ export default function Hero() {
             transition={{
               duration: 0.9,
               delay: 0.3,
-              ease: [0.22, 1, 0.36, 1],
+              ease: [0.22, 1, 0.36, 1] as const,
             }}
           >
             Trusted Care for You
