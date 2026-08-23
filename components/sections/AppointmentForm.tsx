@@ -15,7 +15,7 @@ export default function AppointmentForm() {
 
   return (
     <section className="appointment-section">
-      <div className="appointment-copy">
+      <div className="appointment-copy pt-10">
         <p className="kicker">
           YOUR HEALTH, ON YOUR TIME
         </p>
