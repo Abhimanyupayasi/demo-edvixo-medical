@@ -164,7 +164,7 @@ export default function Footer() {
         </div>
 
         {/* Quick Links */}
-        <div className='ml-6'>
+        <div >
           <h3 className="text-xs font-bold text-white uppercase tracking-wider mb-4">Quick Links</h3>
           <div className="mt-4">
           <ul className="space-y-3 text-sm">
